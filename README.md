@@ -1,25 +1,20 @@
 # Wooden Studio Booking Platform
 
-Full-stack booking platform for a party room business, built with Spring Boot, Vue 3, PostgreSQL, and Docker.
-
-This repository is prepared as a portfolio version for GitHub and CV use. The current content, credentials, and business data are demo-only.
 
 ## Demo
 
-- Demo video: add your video link here
-- Screenshots: add `docs/screenshots/` images here later
+- Demo video: https://youtu.be/nXkQVY1dj-k?si=0Tt2F1Cf8l_eikXP
 
-Suggested screenshots:
 
-- booking page
-- guest booking lookup page
-- member center
-- admin pending booking review
-- admin calendar dashboard
+## Overview
 
-## Project Summary
+Wooden Studio Booking Platform is a full-stack reservation system for a party room business. The platform is designed to support the complete booking process from the customer side and the operations side, instead of only showing a simple booking form. Users can check availability, receive pricing quotations based on booking conditions, submit bookings, upload payment proof, and follow the booking status through the same platform.
 
 This project simulates a real booking workflow from both customer and admin perspectives.
+The system supports three user perspectives. Guests can create bookings without registering an account, which reflects a common real-world small business workflow. Members can register, log in, maintain their profile, and view bookings associated with the same email address. Administrators can manage pending bookings, review uploaded payment proofs, confirm or cancel bookings, create manual bookings, and monitor confirmed reservations through the admin interface.
+
+From a system design perspective, the platform coordinates frontend booking flows, backend business validation, authentication and role-based access control, and database persistence. The backend handles booking rules, pricing logic, schedule validation, file upload processing, and admin actions. The database stores users, member profiles, bookings, booking blocks, pricing rules, promotions, room settings, reviews, and payment proof records. Booking conflicts are controlled through booking block records so overlapping reservations are prevented consistently.
+
 
 ### Customer / Guest Flow
 
@@ -46,64 +41,29 @@ This project simulates a real booking workflow from both customer and admin pers
 - preview uploaded payment proof files
 - confirm bookings
 - cancel pending or confirmed bookings
-- view confirmed bookings in a calendar-style management page
-
-## Key Highlights
-
-- Built a complete full-stack booking workflow using Spring Boot and Vue 3
-- Implemented role-based access control with Spring Security and JWT
-- Designed booking conflict prevention using 30-minute booking block records
-- Supported overnight sessions and 24/7 room operation
-- Added guest booking, member account flow, and admin approval flow in one platform
-- Implemented payment proof upload and admin preview workflow
-- Dockerized the full local environment with PostgreSQL, backend, and frontend services
 
 ## Tech Stack
 
-### Backend
-
 - Java 17
 - Spring Boot
-- Spring Security
 - Spring Data JPA
 - Hibernate
 - PostgreSQL
 - JWT
 - Lombok
-
-### Frontend
-
-- Vue 3
+- Restful API
+- Maven
+- Vue.js
 - Vite
 - JavaScript
 - CSS
-
-### DevOps / Tooling
-
+- AJAX with fetch
 - Docker
 - Docker Compose
-- Maven
+- Node.js
+- npm
 - Git
 - GitHub
-
-## Architecture
-
-### Frontend
-
-- Vue SPA for customer booking flow, member center, and admin dashboard
-- integrates with backend REST APIs
-- serves demo room photos and pricing images through frontend static assets
-
-### Backend
-
-- Spring Boot REST API for authentication, booking, pricing, room info, reviews, and admin actions
-- layered architecture with controller, service, repository, DTO, and entity separation
-- Spring Security + JWT for authentication and role-based authorization
-
-### Database
-
-- PostgreSQL stores users, member profiles, bookings, booking blocks, pricing rules, holidays, promotions, reviews, room settings, and payment proofs
-- booking conflicts are handled through booking block records instead of a single simple time slot field
 
 ## Main Features
 
@@ -137,33 +97,37 @@ PartyRoom-project/
 
 ## Getting Started
 
-### Option 1: Docker Compose
+Recommended: run this project with Docker Desktop and Git Bash.
 
-1. Copy `.env.example` to `.env`
-2. Run:
+1. Clone the repository:
 
-```powershell
-docker compose up -d --build
+```bash
+git clone https://github.com/keithlam33/partyroom-booking-demo.git
+cd partyroom-booking-demo
 ```
 
-3. Open:
+2. Copy the sample environment file:
+
+```bash
+cp .env.example .env
+```
+
+3. Start the project:
+
+```bash
+bash docker_env_setup.sh
+```
+
+4. Open:
 
 - Frontend: `http://localhost:4173`
 - Backend: `http://localhost:8080`
 - PostgreSQL host port: `5540`
 
-### Option 2: Helper Scripts
-
-PowerShell:
-
-```powershell
-.\setup.ps1
-```
-
-Git Bash:
+If the repository is already on your computer, update it first:
 
 ```bash
-bash docker_env_setup.sh
+git pull origin main
 ```
 
 ## Environment Variables
@@ -203,78 +167,4 @@ The backend can automatically create an admin account at startup if:
 
 This makes local demo setup easier.
 
-## Skills Demonstrated
-
-### Backend Skills
-
-- REST API design
-- layered architecture
-- DTO design and mapping
-- authentication and authorization
-- entity relationship design
-- booking conflict handling
-- file upload handling
-- environment-based configuration
-- Dockerized backend deployment setup
-
-### Frontend Skills
-
-- Vue component-based UI development
-- SPA workflow design
-- state handling for booking flow
-- form handling and validation
-- API integration
-- role-based UI rendering
-- responsive layout design
-
-## Portfolio Presentation Tips
-
-Recommended demo video structure:
-
-1. customer selects date, guest count, time, and duration
-2. customer receives live quotation
-3. customer creates booking and uploads payment proof
-4. customer looks up booking by reference
-5. member registers with the same email and sees booking history
-6. admin logs in, reviews proof, confirms booking, and checks calendar
-
-## CV Positioning
-
-Suggested one-line CV description:
-
-`Built a full-stack booking platform for a party room business using Spring Boot, Vue 3, PostgreSQL, JWT authentication, and Docker, including customer booking flow, admin approval workflow, pricing logic, payment proof upload, and calendar-based booking management.`
-
-Suggested skills to list from this project:
-
-- Java
-- Spring Boot
-- Spring Security
-- RESTful API
-- PostgreSQL
-- JPA / Hibernate
-- Vue.js
-- Docker
-- JWT
-- Full-stack development
-- role-based access control
-- booking / scheduling system design
-
-## Future Improvements
-
-- add automated tests for booking and pricing services
-- add production deployment config
-- add real payment gateway integration
-- add email or admin notification flow
-- clean up remaining text encoding issues in some Vue files
-- refactor pricing management into a cleaner admin-editable module
-
-## Public GitHub Notes
-
-Before making the repository public:
-
-- do not commit real `.env`
-- do not commit uploaded payment proof files
-- do not commit real customer data
-- do not commit production credentials
-- keep this repository as a demo / portfolio version
 
