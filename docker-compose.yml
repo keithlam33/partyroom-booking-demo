@@ -1,0 +1,41 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: party-room-postgres
+    environment:
+      POSTGRES_DB: party_room
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5540:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  backend:
+    image: woodenstudio-backend:0.0.1
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: woodenstudio-backend
+    env_file:
+      - .env
+    ports:
+      - "${SERVER_PORT:-8080}:8080"
+    depends_on:
+      - postgres
+    volumes:
+      - ./uploads:/app/uploads
+
+  frontend:
+    image: woodenstudio-frontend:0.0.1
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: woodenstudio-frontend
+    depends_on:
+      - backend
+    ports:
+      - "${FRONTEND_PORT:-4173}:80"
+
+volumes:
+  pgdata:
